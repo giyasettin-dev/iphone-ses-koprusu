@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           app="$RUNNER_TEMP/ses-koprusu-build/Build/Products/Release-iphoneos/iPhoneSesKoprusu.app"
           executable=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$app/Info.plist")
-          xcrun lipo -verify_arch arm64 "$app/$executable"
+          xcrun lipo "$app/$executable" -verify_arch arm64
           stage=$(mktemp -d "$RUNNER_TEMP/ses-koprusu-ipa.XXXXXX")
           mkdir "$stage/Payload"
           ditto "$app" "$stage/Payload/iPhoneSesKoprusu.app"
